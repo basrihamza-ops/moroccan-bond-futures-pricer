@@ -1,22 +1,26 @@
 # BDT Bond Futures Prototype
 
-> **Disclaimer:** Morocco does not currently have an exchange-traded sovereign bond futures contract.
-> All futures quotes (`99.50`), repo rates (`2.25%`), conversion-factor approximations, and per-contract
-> DV01 proxies (`750 MAD/bp`) are **hypothetical prototype inputs**. Observed BDT quotes reference a
-> `14/12/2026` DTFE E-Bond Maroc snapshot; confirm redistribution rights before publishing raw data.
+> **Disclaimer:** hypothetical contract on Moroccan Treasury bonds. Contract terms, repo rate (2.25%), trades and scenarios are invented. Rates are Bank Al-Maghrib reference rates, value date 22/12/2026.
 
-## Overview
-A transparent Python/Jupyter prototype built for PFE portfolio demonstration covering:
-1. **Futures Pricer & CTD Selector:** Clean/dirty pricing, ACT/365 carry, implied repo, and CTD ranking.
-2. **Curve & Relative-Value Tool:** Tenor sorting, bid-ask spreads (bps), anchor interpolation, slopes, 1Y-5Y-10Y butterfly, 1y5y forward, linear residuals, and parallel shocks.
-3. **Position, P&L & Stress Tracker:** Trade blotter with realized/unrealized P&L split, fee hook, gross vs. net contract tracking, DV01 rollup, and `±10 / ±25 / ±50 bps` stress tests.
+## What it does
+1. **Pricer:** dated cash flows, accrued interest, conversion factors (3.5% notional), cost of carry, cheapest-to-deliver, basis and implied repo.
+2. **Curve:** anchors, slopes, butterfly, forward, Nelson-Siegel cheap/rich residuals with chart.
+3. **Positions:** FIFO realized/unrealized P&L, futures DV01, full-repricing stress test, hedge ratio.
 
-## Verified Prototype Snapshot
-- **CTD (at 99.50 quote):** `MA0002019497` (`implied_repo`: 7.61%, `repo_spread_vs_funding`: +5.36%)
-- **Curve Anchors:** 1Y `2.44%` | 5Y `3.15%` | 10Y `3.81%` | 20Y `4.39%`
-- **Book Summary:** Net `+0` | Gross `14` | Unrealized `+16,000 MAD` | Realized `0 MAD` | Net DV01 `0 MAD/bp` (largest line: `T1`, `+3,750 MAD/bp`)
+## Sample output
+- Fair futures price **93.40**, CTD the 2039 bond
+- Curve: 1Y 2.44%, 5Y 3.14%, 10Y 3.81%, 20Y 4.43%
+- Sample book: net +3, realized +20,000 MAD, unrealized -4,500 MAD
+- DV01 about 906 MAD/bp per contract
 
-## Known Limitations
-- Prototype conversion factor and ACT/365 carry instead of exchange PV tables and full coupon schedules.
-- Linear yield-curve residuals show an arch (use Nelson-Siegel or splines for production RV).
-- Flat contract DV01 proxy rather than CTD/CF-linked futures DV01.
+## Run
+```
+pip install -r requirements.txt
+jupyter notebook bdt_future_pricer.ipynb
+```
+
+## Limitations
+- Only one basket bond falls in the 8-11 year target window; the others are kept for illustration.
+- Annual coupons on maturity anniversaries, ACT/365 repo, no holiday calendar.
+- Delivery options are ignored.
+- Yields to maturity stand in for zero rates in the forward and curve fit.
