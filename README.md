@@ -16,7 +16,7 @@ A transparent Python/Jupyter prototype built for PFE portfolio demonstration cov
 - **Curve Anchors:** 1Y `2.44%` | 5Y `3.15%` | 10Y `3.81%` | 20Y `4.39%`
 - **Book Summary:** Net `+0` | Gross `14` | Unrealized `+16,000 MAD` | Realized `0 MAD` | Net DV01 `0 MAD/bp` (largest line: `T1`, `+3,750 MAD/bp`)
 
-## Known Limitations (v2 Scope)
+## Known Limitations
 - Prototype conversion factor and ACT/365 carry instead of exchange PV tables and full coupon schedules.
 - Linear yield-curve residuals show an arch (use Nelson-Siegel or splines for production RV).
 - Flat contract DV01 proxy rather than CTD/CF-linked futures DV01.
