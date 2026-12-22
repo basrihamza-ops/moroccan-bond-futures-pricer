@@ -1,4 +1,4 @@
-# BDT Bond Futures Prototype — Réf. 2026-1712 (*Marché à terme taux*)
+# BDT Bond Futures Prototype
 
 > **Disclaimer:** Morocco does not currently have an exchange-traded sovereign bond futures contract.
 > All futures quotes (`99.50`), repo rates (`2.25%`), conversion-factor approximations, and per-contract
